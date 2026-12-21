@@ -126,6 +126,31 @@ Qardio's dead app and cloud entirely.
 
 ---
 
+## 3.5 Can the micro-USB port be used for firmware? (check before opening)
+
+The B200's micro-USB port is documented only as a **charging** port. Nothing
+public shows it carrying data, so assume charge-only until tested. It costs two
+minutes to find out, and if it *does* carry data it could let us dump/flash
+**without opening the case**.
+
+**Test (use a known data-capable cable — many micro-USB cables are charge-only):**
+- **Windows:** open Device Manager, plug the scale in, watch for a new
+  *Ports (COM & LPT)* entry or an *Unknown USB Device*.
+- **Linux:** run `dmesg -w` (or `lsusb` before/after) and plug in.
+- **macOS:** `ioreg -p IOUSB` or System Information → USB.
+
+**How to read the result:**
+| What appears | Meaning | Next step |
+|---|---|---|
+| Nothing at all | Charge-only: D+/D− not wired to the MCU | Use internal UART/SWD (Track B) |
+| CH340 / CP210x / FTDI COM port | USB-serial bridge to the MCU UART | Try `esptool.py` / serial bootloader over USB |
+| DFU / vendor-specific device | Native USB bootloader on the MCU | Identify VID:PID, look for DFU tooling |
+
+Note: a charge-only result from outside doesn't rule out unpopulated USB data
+pads on the PCB — only opening the case (Track B) settles that.
+
+---
+
 ## 4. Track B — Identify the hardware & debug ports (prereq for any flashing)
 
 Only needed if you must extract/modify firmware. Open the unit (expect clips +
