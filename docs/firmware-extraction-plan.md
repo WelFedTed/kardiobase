@@ -125,10 +125,10 @@ Qardio's dead app and cloud entirely.
 
 ## 3.5 Can the micro-USB port be used for firmware? (check before opening)
 
-The B200's micro-USB port is documented only as a **charging** port. Nothing
-public shows it carrying data, so assume charge-only until tested. It costs two
-minutes to find out, and if it *does* carry data it could let us dump/flash
-**without opening the case**.
+**Almost certainly not.** The FCC photos show only ground and 5 V going from the
+USB socket to the main board; the other two wires go to the power switch (see
+[hardware.md](hardware.md)). The test below takes two minutes and confirms it on
+a real unit.
 
 **Test (use a known data-capable cable — many micro-USB cables are charge-only):**
 - **Windows:** open Device Manager, plug the scale in, watch for a new

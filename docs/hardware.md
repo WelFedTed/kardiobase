@@ -58,9 +58,12 @@ read needs the shield removed.
 **BLE module** ([EnzyTek manual](https://fccid.io/2AABGBTAC1000/User-Manual/User-Manual-pdf-1978486)):
 UART on J5 (TX) / J6 (RX), SPI on J13 MISO, J14 MOSI, J15 CSB, J16 CLK.
 
-**Micro-USB port:** the visible labels on its four wires include GND and USB5V,
-and the same small board carries a switch. That suggests charge-only, but the
-other two wires were not identified. The plan's plug-in test still applies.
+**Micro-USB port: almost certainly charge-only.** On page 2 of the photos, four
+wires leave the USB board. Two are labelled GND and USB5V. The traces from the
+other two run to the power switch (SW1), not to the USB socket, so no wire is
+left for USB data (D+/D-). The user manual also describes the cable only as a
+charging cable. This is read from photos of a 2017 test sample; the plug-in test
+in the plan would confirm it on a real unit.
 
 ## What this changes
 
