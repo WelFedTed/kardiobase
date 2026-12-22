@@ -35,10 +35,6 @@ are given as "N/A"):
 - Antenna: dipole, 2.34 dBi peak.
 - Wi-Fi: 802.11b/g/n, 2.4 GHz, HT20 and HT40, up to 150 Mbps.
 
-*Inference, not confirmed:* HT40 support fits an ESP32 and argues against
-20 MHz-only parts such as the ESP8266 or TI CC3200. It does not identify the
-chip, since other Wi-Fi parts also support HT40.
-
 From [sanchescom/qardiobase-ble](https://github.com/sanchescom/qardiobase-ble/blob/HEAD/PROTOCOL.md)
 (one B200 unit, firmware 2.04, software 2.55.x):
 
@@ -49,8 +45,6 @@ From [sanchescom/qardiobase-ble](https://github.com/sanchescom/qardiobase-ble/bl
 
 ## Next step
 
-Read the chip markings from the FCC internal photos. They have **not** been
-viewed yet: fccid.io shows automated downloads a security check, so the PDF has
-to be saved from a normal browser. If the markings are not legible, photograph
-the board in a real unit and trace the relevant nets (power, UART/SWD, flash,
-load-cell ADC) into our own partial schematic.
+The FCC internal photos have now been read: see [hardware.md](hardware.md). With
+no schematic available, the remaining route is to trace the relevant nets on a
+real board into our own partial schematic.

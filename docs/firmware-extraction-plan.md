@@ -40,18 +40,15 @@ read chip markings without opening your own unit.
 - Internal photos: `fccid.io/2ABF2-888BAS2` → "Internal Photos" (doc 3551072).
 - Original QardioBase internal photos (for comparison): FCC ID `2ABF2-888BASE`.
 
-### 1.3 The silicon is NOT publicly pinned down yet
-No public teardown text, FCC page, or community doc I found names the exact
-MCU/SoC or Wi-Fi part. **Identifying the main chip is the first physical task.**
-Given the single-chip 2.4 GHz BLE+Wi-Fi combo and the era (2017), the realistic
-candidates to check the markings against are:
-- An **ESP32** (Wi-Fi + BLE combo, Tensilica) — very common for this exact
-  feature set and era.
-- A **Nordic nRF52** (BLE) paired with a separate Wi-Fi module.
-- A Realtek / other combo Wi-Fi+BT part with a separate sensor MCU.
+### 1.3 The silicon (updated 2026-12-22 from the FCC photos)
+The board has **separate** Wi-Fi and BLE modules, not a combo chip, and **no
+ESP32**: a Longsys module with a Qualcomm QCA4010 and 2 MB SPI flash, and an
+EnzyTek BTA-C1000 (CSR1000). The main MCU marking is unreadable; it is probably
+a TI MSP430. Details, confidence levels and debug access:
+[hardware.md](hardware.md).
 
-Do not assume — read the markings off the board and confirm. The choice of chip
-determines *every* later step (debug interface, dump method, toolchain).
+ESP32 and nRF52 steps later in this plan are kept only as generic reference and
+do not apply to this board.
 
 ### 1.4 The BLE protocol is already reverse-engineered (big head start)
 The community has working, clean-room BLE handlers for the B200, derived from the
@@ -275,8 +272,8 @@ re-flash the stock image back *before* you flash anything custom.
 
 1. **Exact symptom** — which row of the §2 table matches your units? (decides
    everything)
-2. **Main MCU/SoC + Wi-Fi part** — unknown publicly; read off the board (§4).
-3. **External SPI flash present?** — determines the easy dump path.
+2. **Main MCU** — probably TI MSP430; confirm on a real board ([hardware.md](hardware.md)).
+3. **Which chip holds the weighing logic?** — the 2 MB SPI flash belongs to the Wi-Fi module.
 4. **Debug protection / flash encryption state** — determines whether a
    non-destructive dump is even possible.
 5. **Current firmware revision** — from the BLE Device Info service (get this via
